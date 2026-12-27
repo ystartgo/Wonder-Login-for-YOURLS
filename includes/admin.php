@@ -342,16 +342,44 @@ function wl4y_render_list_field( $name, $label, $values, $help = '' ) {
  * @return void
  */
 function wl4y_render_enrollment_box( $enrollment ) {
+    $qr_lib_url = yourls_plugin_url( WL4Y_PLUGIN_DIR ) . '/vendor/qr-code-styling/qr-code-styling.js?v=1.9.2';
     ?>
     <section class="wl4y-card wl4y-sensitive">
         <h3><?php echo wl4y_h( sprintf( yourls__( 'Verify TOTP for %s', WL4Y_TEXTDOMAIN ), $enrollment['username'] ) ); ?></h3>
-        <ol>
-            <li><?php yourls_e( 'In your authenticator, choose manual key entry and select the time-based type.', WL4Y_TEXTDOMAIN ); ?></li>
-            <li><?php yourls_e( 'Enter the secret below, or open the link on a device that supports otpauth links.', WL4Y_TEXTDOMAIN ); ?></li>
-            <li><?php yourls_e( 'Submit the current six-digit code shown by the authenticator.', WL4Y_TEXTDOMAIN ); ?></li>
-        </ol>
-        <p><strong><?php yourls_e( 'Secret:', WL4Y_TEXTDOMAIN ); ?></strong> <code class="wl4y-secret"><?php echo wl4y_h( $enrollment['secret'] ); ?></code></p>
-        <p><a href="<?php echo wl4y_h( $enrollment['uri'] ); ?>"><?php yourls_e( 'Open the otpauth link in an authenticator', WL4Y_TEXTDOMAIN ); ?></a></p>
+        <div class="wl4y-enroll-grid">
+            <div class="wl4y-qr-wrap">
+                <div id="wl4y-totp-qr" class="wl4y-qr" data-uri="<?php echo wl4y_h( $enrollment['uri'] ); ?>"></div>
+            </div>
+            <div>
+                <ol>
+                    <li><?php yourls_e( 'In your authenticator, choose manual key entry and select the time-based type.', WL4Y_TEXTDOMAIN ); ?></li>
+                    <li><?php yourls_e( 'Enter the secret below, or open the link on a device that supports otpauth links.', WL4Y_TEXTDOMAIN ); ?></li>
+                    <li><?php yourls_e( 'Submit the current six-digit code shown by the authenticator.', WL4Y_TEXTDOMAIN ); ?></li>
+                </ol>
+                <p><strong><?php yourls_e( 'Secret:', WL4Y_TEXTDOMAIN ); ?></strong> <code class="wl4y-secret"><?php echo wl4y_h( $enrollment['secret'] ); ?></code></p>
+                <p><a href="<?php echo wl4y_h( $enrollment['uri'] ); ?>"><?php yourls_e( 'Open the otpauth link in an authenticator', WL4Y_TEXTDOMAIN ); ?></a></p>
+            </div>
+        </div>
+        <script src="<?php echo wl4y_h( $qr_lib_url ); ?>"></script>
+        <script>
+        (function() {
+            var el = document.getElementById('wl4y-totp-qr');
+            if (!el || typeof window.QRCodeStyling !== 'function') return;
+            var uri = el.getAttribute('data-uri');
+            if (!uri) return;
+            var qr = new window.QRCodeStyling({
+                width: 200,
+                height: 200,
+                type: 'svg',
+                data: uri,
+                margin: 8,
+                qrOptions: { errorCorrectionLevel: 'M' },
+                dotsOptions: { color: '#000000', type: 'square' },
+                backgroundOptions: { color: '#ffffff' }
+            });
+            qr.append(el);
+        })();
+        </script>
         <form method="post" action="<?php echo wl4y_h( wl4y_admin_url() ); ?>" class="wl4y-inline-form">
             <?php wl4y_admin_nonce_field(); ?>
             <input type="hidden" name="wl4y_action" value="totp_confirm" />
@@ -548,6 +576,9 @@ function wl4y_render_admin_styles() {
         .wl4y-sensitive { border-color: #d39e00; background: #fffdf4; }
         .wl4y-sensitive pre { background: #222; color: #fff; padding: 12px; user-select: all; }
         .wl4y-secret { font-size: 1.1em; user-select: all; word-break: break-all; }
+        .wl4y-enroll-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 12px 0; }
+        .wl4y-qr-wrap { background: #fff; border: 1px solid #d7d7d7; border-radius: 6px; padding: 6px; line-height: 0; }
+        .wl4y-qr { width: 200px; height: 200px; }
         .wl4y-status { border-radius: 999px; color: #fff; display: inline-block; font-size: .85em; padding: 2px 8px; }
         .wl4y-status-success { background: #2e8540; }
         .wl4y-status-failed { background: #c62828; }
