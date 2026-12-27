@@ -293,6 +293,10 @@ msgstr "重設"
 msgid "Reset recovery codes"
 msgstr "重設復原碼"
 
+#: includes/admin.php:402
+msgid "Replace secret"
+msgstr "更換金鑰"
+
 #: includes/admin.php:438 includes/admin.php:460
 msgid "Result"
 msgstr "結果"

@@ -387,6 +387,12 @@ function wl4y_render_enrollment_box( $enrollment ) {
             <label><?php yourls_e( 'Current six-digit code', WL4Y_TEXTDOMAIN ); ?><input type="text" name="wl4y_totp_code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required /></label>
             <button type="submit" class="button primary"><?php yourls_e( 'Verify and enable', WL4Y_TEXTDOMAIN ); ?></button>
         </form>
+        <form method="post" action="<?php echo wl4y_h( wl4y_admin_url() ); ?>" class="wl4y-inline-form wl4y-mt">
+            <?php wl4y_admin_nonce_field(); ?>
+            <input type="hidden" name="wl4y_action" value="totp_start" />
+            <input type="hidden" name="wl4y_totp_username" value="<?php echo wl4y_h( $enrollment['username'] ); ?>" />
+            <button type="submit" class="button"><?php yourls_e( 'Generate or replace TOTP secret', WL4Y_TEXTDOMAIN ); ?></button>
+        </form>
     </section>
     <?php
 }
@@ -429,6 +435,10 @@ function wl4y_render_totp_section( $users, $totp_users ) {
                         <td><?php echo wl4y_h( isset( $record['enabled_at'] ) ? $record['enabled_at'] : '' ); ?></td>
                         <td><?php echo isset( $record['recovery_codes'] ) && is_array( $record['recovery_codes'] ) ? count( $record['recovery_codes'] ) : 0; ?></td>
                         <td class="wl4y-actions">
+                            <form method="post" action="<?php echo wl4y_h( wl4y_admin_url() ); ?>">
+                                <?php wl4y_admin_nonce_field(); ?><input type="hidden" name="wl4y_action" value="totp_start" /><input type="hidden" name="wl4y_totp_username" value="<?php echo wl4y_h( $username ); ?>" />
+                                <button type="submit" class="button"><?php yourls_e( 'Replace secret', WL4Y_TEXTDOMAIN ); ?></button>
+                            </form>
                             <form method="post" action="<?php echo wl4y_h( wl4y_admin_url() ); ?>">
                                 <?php wl4y_admin_nonce_field(); ?><input type="hidden" name="wl4y_action" value="totp_recovery" /><input type="hidden" name="wl4y_totp_username" value="<?php echo wl4y_h( $username ); ?>" />
                                 <button type="submit" class="button"><?php yourls_e( 'Reset recovery codes', WL4Y_TEXTDOMAIN ); ?></button>
@@ -579,6 +589,7 @@ function wl4y_render_admin_styles() {
         .wl4y-enroll-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 12px 0; }
         .wl4y-qr-wrap { background: #fff; border: 1px solid #d7d7d7; border-radius: 6px; padding: 6px; line-height: 0; }
         .wl4y-qr { width: 200px; height: 200px; }
+        .wl4y-mt { margin-top: 10px; }
         .wl4y-status { border-radius: 999px; color: #fff; display: inline-block; font-size: .85em; padding: 2px 8px; }
         .wl4y-status-success { background: #2e8540; }
         .wl4y-status-failed { background: #c62828; }
