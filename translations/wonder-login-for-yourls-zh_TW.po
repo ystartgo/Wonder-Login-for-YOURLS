@@ -1,0 +1,440 @@
+# 繁體中文 translations for Wonder Login for YOURLS.
+# Copyright (C) 2026 Wonder
+# This file is distributed under the MIT license.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Wonder Login for YOURLS 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/WonderSpaceTech/Wonder-Login-for-YOURLS/issues\n"
+"POT-Creation-Date: 2026-08-26 00:00+0000\n"
+"PO-Revision-Date: 2026-12-27 22:28+0800\n"
+"Last-Translator: ystartgo\n"
+"Language-Team: Traditional Chinese\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: wonder-login-for-yourls\n"
+
+#: includes/auth.php:151 includes/auth.php:166
+#, php-format
+msgid "%d failed login attempts"
+msgstr "%d 次登入失敗"
+
+#: includes/admin.php:141
+msgid "A temporary secret was generated. Verify it within 10 minutes. TOTP remains disabled until verification succeeds."
+msgstr "已產生暫時金鑰。請在 10 分鐘內完成驗證；驗證成功前 TOTP 將保持關閉。"
+
+#: includes/admin.php:395
+msgid "Actions"
+msgstr "操作"
+
+#: includes/admin.php:281
+msgid "Add lock"
+msgstr "新增鎖定"
+
+#: includes/admin.php:440 includes/admin.php:448
+msgid "All"
+msgstr "全部"
+
+#: includes/admin.php:489
+msgid "All logs"
+msgstr "全部日誌"
+
+#: includes/admin.php:217
+msgid "All times are recorded in UTC. An allowlist bypasses only blocklists and locks of the same type; TOTP is always enforced."
+msgstr "所有時間皆以 UTC 記錄。允許清單僅繞過同類型的封鎖清單與鎖定；TOTP 始終強制驗證。"
+
+#: includes/auth.php:16
+msgid "Authentication or recovery code (required when TOTP is enabled)"
+msgstr "驗證碼或復原碼（啟用 TOTP 時必填）"
+
+#: includes/admin.php:237
+msgid "Automatic lockout and logging policy"
+msgstr "自動鎖定與日誌原則"
+
+#: includes/admin.php:256
+msgid "Automatically lock IP addresses"
+msgstr "自動鎖定 IP 位址"
+
+#: includes/admin.php:258
+msgid "Automatically lock users"
+msgstr "自動鎖定使用者"
+
+#: includes/admin.php:139
+msgid "Could not create a TOTP secret. Confirm that the user exists and PHP supports Sodium or OpenSSL."
+msgstr "無法建立 TOTP 金鑰。請確認使用者存在，且 PHP 支援 Sodium 或 OpenSSL。"
+
+#: includes/admin.php:284
+msgid "Current locks"
+msgstr "目前鎖定"
+
+#: includes/admin.php:359
+msgid "Current six-digit code"
+msgstr "目前 6 位數驗證碼"
+
+#: includes/admin.php:490
+msgid "Delete"
+msgstr "刪除"
+
+#: includes/admin.php:487
+msgid "Delete the selected logs? This cannot be undone."
+msgstr "確定刪除所選日誌？此操作無法復原。"
+
+#: includes/admin.php:132
+#, php-format
+msgid "Deleted %d log entries older than the retention period."
+msgstr "已刪除 %d 筆超過保留期限的日誌。"
+
+#: includes/admin.php:125
+#, php-format
+msgid "Deleted %d login log entries."
+msgstr "已刪除 %d 筆登入日誌。"
+
+#: includes/admin.php:245
+msgid "Detection window (minutes)"
+msgstr "偵測視窗（分鐘）"
+
+#: includes/admin.php:410
+msgid "Disable TOTP"
+msgstr "停用 TOTP"
+
+#: includes/admin.php:408
+msgid "Disable TOTP for this user?"
+msgstr "確定停用此使用者的 TOTP？"
+
+#: includes/admin.php:230
+msgid "Each recovery code can be used once. Store them in a password manager or another secure offline location."
+msgstr "每組復原碼僅可使用一次。請將其妥善保存於密碼管理器或其他離線安全位置。"
+
+#: includes/admin.php:395
+msgid "Enabled at (UTC)"
+msgstr "啟用時間（UTC）"
+
+#: includes/admin.php:350
+msgid "Enter the secret below, or open the link on a device that supports otpauth links."
+msgstr "輸入下方金鑰，或在支援 otpauth 連結的裝置上開啟該連結。"
+
+#: includes/admin.php:287
+msgid "Expires"
+msgstr "到期時間"
+
+#: includes/admin.php:466
+msgid "Failed"
+msgstr "失敗"
+
+#: includes/admin.php:489
+msgid "Failed logs"
+msgstr "失敗日誌"
+
+#: includes/admin.php:441
+msgid "Failed only"
+msgstr "僅失敗"
+
+#: includes/admin.php:242
+msgid "Failed-attempt threshold"
+msgstr "失敗次數門檻"
+
+#: includes/admin.php:454
+msgid "Filter"
+msgstr "篩選"
+
+#: includes/admin.php:452
+msgid "From date"
+msgstr "起始日期"
+
+#: includes/admin.php:389
+msgid "Generate or replace TOTP secret"
+msgstr "產生或更換 TOTP 金鑰"
+
+#: includes/admin.php:349
+msgid "In your authenticator, choose manual key entry and select the time-based type."
+msgstr "在驗證器 App 中選擇手動輸入金鑰，並選擇以時間為基礎的類型。"
+
+#: includes/admin.php:101
+msgid "Invalid lock target. Manual IP locks accept one address only."
+msgstr "鎖定目標無效。手動 IP 鎖定僅接受單一位址。"
+
+#: includes/core.php:641
+msgid "Invalid TOTP or recovery code"
+msgstr "TOTP 或復原碼無效"
+
+#: includes/core.php:639
+msgid "Invalid username or password"
+msgstr "使用者名稱或密碼錯誤"
+
+#: includes/admin.php:446
+msgid "IP (exact)"
+msgstr "IP（精確）"
+
+#: includes/core.php:643
+msgid "IP address is blocklisted"
+msgstr "IP 位址位於封鎖清單"
+
+#: includes/core.php:645
+msgid "IP address is locked"
+msgstr "IP 位址已鎖定"
+
+#: includes/admin.php:263
+msgid "IP allowlist (CIDR supported)"
+msgstr "IP 允許清單（支援 CIDR）"
+
+#: includes/admin.php:262
+msgid "IP blocklist (CIDR supported)"
+msgstr "IP 封鎖清單（支援 CIDR）"
+
+#: includes/admin.php:248
+msgid "Lock duration (minutes)"
+msgstr "鎖定時間（分鐘）"
+
+#: includes/admin.php:115
+msgid "Lock removed."
+msgstr "鎖定已解除。"
+
+#: includes/admin.php:251
+msgid "Log retention (days)"
+msgstr "日誌保留天數"
+
+#: includes/admin.php:435
+msgid "Login log"
+msgstr "登入日誌"
+
+#: plugin.php:39
+msgid "Login Security"
+msgstr "登入安全"
+
+#: includes/core.php:638
+msgid "Login successful"
+msgstr "登入成功"
+
+#: includes/admin.php:272
+msgid "Manual lock"
+msgstr "手動鎖定"
+
+#: includes/admin.php:108
+msgid "Manual lock added."
+msgstr "已新增手動鎖定。"
+
+#: includes/admin.php:107
+msgid "Manually locked by an administrator"
+msgstr "由管理員手動鎖定"
+
+#: includes/admin.php:460
+msgid "Method"
+msgstr "方式"
+
+#: includes/admin.php:280
+msgid "Minutes (0 = permanent)"
+msgstr "分鐘（0 = 永久）"
+
+#: includes/core.php:640
+msgid "Missing TOTP or recovery code"
+msgstr "缺少 TOTP 或復原碼"
+
+#: includes/admin.php:482
+msgid "Next"
+msgstr "下一頁"
+
+#: includes/admin.php:290
+msgid "No active locks."
+msgstr "目前無有效鎖定。"
+
+#: includes/admin.php:379
+msgid "No configurable YOURLS users were found."
+msgstr "找不到可設定的 YOURLS 使用者。"
+
+#: includes/admin.php:462
+msgid "No matching log entries."
+msgstr "沒有符合條件的日誌。"
+
+#: includes/admin.php:332
+msgid "One entry per line"
+msgstr "每行一筆項目"
+
+#: includes/admin.php:229
+msgid "One-time recovery codes (shown only now)"
+msgstr "一次性復原碼（僅顯示本次）"
+
+#: includes/admin.php:354
+msgid "Open the otpauth link in an authenticator"
+msgstr "在驗證器中開啟 otpauth 連結"
+
+#: includes/admin.php:481
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "第 %1$d / %2$d 頁"
+
+#: includes/admin.php:297
+msgid "Permanent"
+msgstr "永久"
+
+#: includes/admin.php:480
+msgid "Previous"
+msgstr "上一頁"
+
+#: includes/admin.php:447 includes/admin.php:460
+msgid "Reason"
+msgstr "原因"
+
+#: includes/admin.php:169
+msgid "Recovery codes regenerated. All previous recovery codes are now invalid."
+msgstr "復原碼已重新產生，所有舊復原碼現已失效。"
+
+#: includes/admin.php:395
+msgid "Recovery codes remaining"
+msgstr "剩餘復原碼"
+
+#: includes/admin.php:455
+msgid "Reset"
+msgstr "重設"
+
+#: includes/admin.php:406
+msgid "Reset recovery codes"
+msgstr "重設復原碼"
+
+#: includes/admin.php:438 includes/admin.php:460
+msgid "Result"
+msgstr "結果"
+
+#: includes/admin.php:494
+msgid "Run retention cleanup now"
+msgstr "立即執行保留期限清理"
+
+#: includes/admin.php:267
+msgid "Save security settings"
+msgstr "儲存安全設定"
+
+#: includes/admin.php:353
+msgid "Secret:"
+msgstr "金鑰："
+
+#: includes/admin.php:94
+msgid "Security settings saved."
+msgstr "安全設定已儲存。"
+
+#: includes/admin.php:73
+#, php-format
+msgid "Settings were not saved. Invalid IP/CIDR entries: %s"
+msgstr "設定未儲存。以下 IP/CIDR 項目無效：%s"
+
+#: includes/admin.php:287
+msgid "Source"
+msgstr "來源"
+
+#: includes/admin.php:351
+msgid "Submit the current six-digit code shown by the authenticator."
+msgstr "提交驗證器目前顯示的 6 位數驗證碼。"
+
+#: includes/admin.php:466
+msgid "Success"
+msgstr "成功"
+
+#: includes/admin.php:489
+msgid "Successful logs"
+msgstr "成功日誌"
+
+#: includes/admin.php:442
+msgid "Successful only"
+msgstr "僅成功"
+
+#: includes/admin.php:279 includes/admin.php:287
+msgid "Target"
+msgstr "目標"
+
+#: includes/admin.php:149
+msgid "The code is invalid or the temporary secret expired. TOTP was not enabled."
+msgstr "驗證碼無效或暫時金鑰已過期，TOTP 尚未啟用。"
+
+#: includes/admin.php:116
+msgid "The lock does not exist or was already removed."
+msgstr "鎖定不存在或已解除。"
+
+#: includes/admin.php:460
+msgid "Time (UTC)"
+msgstr "時間（UTC）"
+
+#: includes/admin.php:453
+msgid "To date"
+msgstr "結束日期"
+
+#: includes/admin.php:377
+msgid "TOTP applies only to web username/password login; YOURLS API signature authentication is unchanged. Secrets are encrypted with a key derived from the site Cookie Key."
+msgstr "TOTP 僅適用於網頁使用者名稱／密碼登入；YOURLS API 簽章驗證不受影響。金鑰將以站點 Cookie Key 衍生的金鑰加密保存。"
+
+#: includes/core.php:642
+msgid "TOTP code already used"
+msgstr "TOTP 驗證碼已被使用"
+
+#: includes/admin.php:159
+msgid "TOTP disabled for this user."
+msgstr "已停用此使用者的 TOTP。"
+
+#: includes/admin.php:151
+msgid "TOTP enabled. Save the recovery codes below in a secure offline location now."
+msgstr "TOTP 已啟用。請立即將下方復原碼保存於安全的離線位置。"
+
+#: includes/admin.php:397
+msgid "TOTP is not enabled for any user."
+msgstr "尚未為任何使用者啟用 TOTP。"
+
+#: includes/admin.php:160 includes/admin.php:167
+msgid "TOTP is not enabled for this user."
+msgstr "此使用者未啟用 TOTP。"
+
+#: includes/admin.php:376
+msgid "TOTP two-factor authentication"
+msgstr "TOTP 雙因素驗證"
+
+#: includes/admin.php:261
+msgid "Trusted proxy IP/CIDR"
+msgstr "信任的代理 IP/CIDR"
+
+#: includes/admin.php:276 includes/admin.php:287
+msgid "Type"
+msgstr "類型"
+
+#: includes/admin.php:303
+msgid "Unlock"
+msgstr "解除鎖定"
+
+#: includes/admin.php:277 includes/admin.php:384 includes/admin.php:395 includes/admin.php:460
+msgid "User"
+msgstr "使用者"
+
+#: includes/admin.php:445
+msgid "User (exact)"
+msgstr "使用者（精確）"
+
+#: includes/admin.php:265
+msgid "User allowlist"
+msgstr "使用者允許清單"
+
+#: includes/admin.php:264
+msgid "User blocklist"
+msgstr "使用者封鎖清單"
+
+#: includes/core.php:644
+msgid "User is blocklisted"
+msgstr "使用者位於封鎖清單"
+
+#: includes/core.php:646
+msgid "User is locked"
+msgstr "使用者已鎖定"
+
+#: includes/admin.php:360
+msgid "Verify and enable"
+msgstr "驗證並啟用"
+
+#: includes/admin.php:347
+#, php-format
+msgid "Verify TOTP for %s"
+msgstr "為 %s 驗證 TOTP"
+
+#: includes/admin.php:216
+msgid "Wonder Login Security"
+msgstr "Wonder 登入安全"
+
+#: includes/admin.php:261
+msgid "X-Forwarded-For is read only when the direct source matches this list."
+msgstr "僅當直連來源符合此清單時，才會讀取 X-Forwarded-For。"
